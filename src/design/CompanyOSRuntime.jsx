@@ -207,7 +207,7 @@ function CompanyOSRuntimeCore({
   const [templateId, setTemplateId] = useState(() => companyTemplateKey || COMPANY_OS_GENERAL_TEMPLATE.id);
   const [templateState, setTemplateState] = useState('idle');
   const [templateError, setTemplateError] = useState('');
-  const [setupSelaNote, setSetupSelaNote] = useState('');
+  const [setupAssistantNote, setSetupAssistantNote] = useState('');
   const [profileOpen, setProfileOpen] = useState(false);
   const [workProcess, setWorkProcess] = useState(() => {
     const params = new URLSearchParams(window.location.search);
@@ -558,7 +558,7 @@ function CompanyOSRuntimeCore({
           </section>
           <section>
             <small>COMPANY</small>
-            <button type="button" onClick={() => { setProfileOpen(false); setTemplateState('idle'); setTemplateError(''); setSetupSelaNote(''); setSetupOpen(true); }}><Building2 size={15}/><span><strong>Company setup</strong><em>Template, company areas and first Flow structure</em></span></button>
+            <button type="button" onClick={() => { setProfileOpen(false); setTemplateState('idle'); setTemplateError(''); setSetupAssistantNote(''); setSetupOpen(true); }}><Building2 size={15}/><span><strong>Company setup</strong><em>Template, company areas and first Flow structure</em></span></button>
             <div className="cos-profile-stats"><span><b>{companyDiagramAreas.length}</b>Areas</span><span><b>{rootFlows.length}</b>Main Flows</span><span><b>{liveWorkCount}</b>Work</span></div>
           </section>
           <section>
@@ -615,7 +615,7 @@ function CompanyOSRuntimeCore({
                   <Icon size={16}/><strong>{label}</strong><span>{body}</span>
                 </article>)}
               </div>
-              <div className="cos-sela-question">
+              <div className="cos-assistant-question">
                 <Sparkles size={17} />
                 <span>Start with the fictional sample Flow and try opening a Work item.</span>
               </div>
@@ -861,15 +861,15 @@ function CompanyOSRuntimeCore({
       <p>Start simple. This gives the assistant the right Company areas and a suggested first Flow. You can change the map later; it does not send, publish or charge anything.</p>
       <div className="cos-template-modal-body">
         <div className="cos-template-choice-grid" role="radiogroup" aria-label="Company template">
-          {COMPANY_TEMPLATES.map((template) => { const Icon = template.icon; const active = template.id === templateId; return <button type="button" key={template.id} role="radio" aria-checked={active} className={active ? 'active' : ''} onClick={() => { setTemplateId(template.id); setServiceType(template.title); setSetupSelaNote(''); }}>
+          {COMPANY_TEMPLATES.map((template) => { const Icon = template.icon; const active = template.id === templateId; return <button type="button" key={template.id} role="radio" aria-checked={active} className={active ? 'active' : ''} onClick={() => { setTemplateId(template.id); setServiceType(template.title); setSetupAssistantNote(''); }}>
             <Icon size={18}/><span><strong>{template.title}</strong><small>{template.description}</small></span>{template.badge && <em>{template.badge}</em>}
           </button>; })}
         </div>
-        <aside className="cos-template-sela" aria-label="Template support">
+        <aside className="cos-template-assistant" aria-label="Template support">
           <header><span><Sparkles size={18}/></span><div><small>SETUP GUIDE</small><strong>I’ll help shape this map.</strong></div></header>
-          <p>{setupSelaNote || `For ${selectedTemplate.title}, I’m starting with the areas that make the first customer journey clear.`}</p>
+          <p>{setupAssistantNote || `For ${selectedTemplate.title}, I’m starting with the areas that make the first customer journey clear.`}</p>
           <dl><div><dt>Next Flow</dt><dd>{selectedTemplate.firstFlow}</dd></div><div><dt>Control</dt><dd>A Human remains accountable for every decision.</dd></div></dl>
-          <button type="button" onClick={() => setSetupSelaNote(`This template starts with ${selectedTemplate.areas.join(', ')}. We can adjust each area later without interrupting active work.`)}><Sparkles size={15}/>Why this map?</button>
+          <button type="button" onClick={() => setSetupAssistantNote(`This template starts with ${selectedTemplate.areas.join(', ')}. We can adjust each area later without interrupting active work.`)}><Sparkles size={15}/>Why this map?</button>
         </aside>
       </div>
       <section className="cos-template-preview" aria-label="Selected template preview"><div><small>YOUR STARTING MAP</small><h3>{selectedTemplate.title}</h3><p>{selectedTemplate.areas.map((area) => <span key={area}>{area}</span>)}</p></div><div><small>FIRST SUGGESTED FLOW</small><strong><Workflow size={16}/>{selectedTemplate.firstFlow}</strong><p>Company → Flow → Work. A Human remains accountable; an Agent can prepare work after you assign it.</p></div></section>

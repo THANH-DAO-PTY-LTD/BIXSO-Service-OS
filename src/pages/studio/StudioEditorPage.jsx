@@ -24,7 +24,7 @@ import {
   CheckCircle2, AlertTriangle, Info, Play, Workflow, Bot, LibraryBig, Search,
   Copy, Plus, Wand2, Route, ListTree, ChevronRight,
 } from 'lucide-react';
-import SelaMark from '@/components/sela/SelaMark';
+import AssistantMark from '@/components/assistant/AssistantMark';
 import ProcessCanvas from '@/components/workspace/canvas/ProcessCanvas';
 import FlowMiniMap from '@/components/workspace/canvas/FlowMiniMap';
 import { SYMBOLS, SYMBOL_KINDS, SYMBOL_CATEGORIES, AI_PERSONAS, symbolOf } from '@/lib/symbols';
@@ -546,7 +546,7 @@ export default function StudioEditorPage({ providerMode = false, assetKind = 'fl
               assetKind={assetKind}
               aiOpen={aiOpen}
               rehearsing={!!rehearsePath}
-              onSela={() => {
+              onAssistant={() => {
                 setAiOpen((v) => !v);
                 setMobilePanel('tools');
               }}
@@ -615,7 +615,7 @@ export default function StudioEditorPage({ providerMode = false, assetKind = 'fl
           assetKind={assetKind}
           patterns={isAgentTraining ? AGENT_PATTERNS : FLOW_PATTERNS}
           onBlank={() => { setStartOpen(false); setNotice('Blank canvas ready. Add the next block or open Patterns when you want a head start.'); }}
-          onSela={() => { setStartOpen(false); setAiOpen(true); }}
+          onAssistant={() => { setStartOpen(false); setAiOpen(true); }}
           onPattern={applyPattern}
           onClose={() => setStartOpen(false)}
         />
@@ -741,7 +741,7 @@ function buildRehearsePath(flow) {
   return path;
 }
 
-function StudioStart({ assetKind, patterns, onBlank, onSela, onPattern, onClose }) {
+function StudioStart({ assetKind, patterns, onBlank, onAssistant, onPattern, onClose }) {
   const isAgent = assetKind === 'agent';
   return (
     <div className="studio-start-backdrop" role="dialog" aria-label="Start designing">
@@ -757,8 +757,8 @@ function StudioStart({ assetKind, patterns, onBlank, onSela, onPattern, onClose 
             : 'Begin with an outcome. Studio will help you turn it into clear steps, decisions and handovers.'}
         </p>
         <div className="studio-start-primary">
-          <button type="button" onClick={onSela}>
-            <SelaMark size={38} style={{}} />
+          <button type="button" onClick={onAssistant}>
+            <AssistantMark size={38} style={{}} />
             <span><strong>Design it with the assistant</strong><small>Describe the real work in your own words. The assistant prepares an editable first draft.</small></span>
             <ChevronRight size={17} />
           </button>
@@ -780,11 +780,11 @@ function StudioStart({ assetKind, patterns, onBlank, onSela, onPattern, onClose 
   );
 }
 
-function StudioDock({ assetKind, aiOpen, rehearsing, patternsOpen, onSela, onDesign, onTest, onTemplates }) {
+function StudioDock({ assetKind, aiOpen, rehearsing, patternsOpen, onAssistant, onDesign, onTest, onTemplates }) {
   return (
     <div className="studio-bottom-dock" data-canvas-item>
-      <button type="button" className={`studio-sela-command${aiOpen ? ' active' : ''}`} onClick={onSela}>
-        <SelaMark size={34} style={{}} />
+      <button type="button" className={`studio-assistant-command${aiOpen ? ' active' : ''}`} onClick={onAssistant}>
+        <AssistantMark size={34} style={{}} />
         <span><strong>Assistant</strong><small>{assetKind === 'agent' ? 'Training partner' : 'Process designer'}</small></span>
         <Sparkles size={15} />
       </button>
@@ -836,7 +836,7 @@ function AiPanel({ category, onClose, onApply, draftFn = draftBftAI, contextLabe
         Describe the {contextLabel} the way you would teach it to someone in the trade.
         This local demo fills an editable draft. No AI model is called and nothing is saved by generating a draft.
       </p>
-      <div className="studio-sela-prompts">
+      <div className="studio-assistant-prompts">
         {prompts.map((prompt) => <button type="button" key={prompt} onClick={() => setText(prompt)}>{prompt}</button>)}
       </div>
       <textarea
