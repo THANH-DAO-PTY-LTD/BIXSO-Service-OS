@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Export and import local data as JSON ([#10](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Service-OS/issues/10)). **Export data** downloads Company, Flows and Work as one file with a format version. **Import data** checks the file, shows what will change and replaces local data only after you confirm. A file that fails the check changes nothing.
 - CI runs on Node.js 22 and 24 (the supported range in `engines`).
 - Component, prop and style names use "assistant" instead of an internal persona name, finishing the rename from 0.2.0-beta.2. Nothing visible or saved changes.
 - The README image shows the current app.

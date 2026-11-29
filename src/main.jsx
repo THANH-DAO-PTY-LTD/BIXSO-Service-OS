@@ -1,14 +1,17 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import CompanyOSRuntime from './design/CompanyOSRuntime';
 import StudioEditorPage from './pages/studio/StudioEditorPage';
-import { read, write } from './local';
+import { read, replace, write } from './local';
+import { MAX_BACKUP_BYTES, backupFileName, createBackup, parseBackup, summariseImport } from './backup';
 import './host.css';
 
 function Workspace() {
   const [data, setData] = useState(read);
   const [dialog, setDialog] = useState(null);
+  const [surface, setSurface] = useState(0);
+  const importInput = useRef(null);
 
   function studioPath(context = {}) {
     const params = new URLSearchParams({ type: 'flow' });
@@ -49,14 +52,50 @@ function Workspace() {
     setDialog(null);
   }
 
+  function exportData() {
+    const now = new Date();
+    const file = new Blob([JSON.stringify(createBackup(read(), now), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = backupFileName(now);
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function chooseImport(event) {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = '';
+    if (!file) return;
+    try {
+      if (file.size > MAX_BACKUP_BYTES) throw new Error('The file is too large for a local backup.');
+      const backup = parseBackup(await file.text());
+      setDialog({ title: 'Replace local data?', importing: { name: file.name, backup, summary: summariseImport(read(), backup.data) } });
+    } catch (error) {
+      setDialog({ title: 'Import stopped', notice: `${error.message} Your local data was not changed.` });
+    }
+  }
+
+  function confirmImport() {
+    replace(dialog.importing.backup.data);
+    setData(read());
+    setSurface(count => count + 1);
+    setDialog({ title: 'Import complete', notice: `Local data now comes from ${dialog.importing.name}.` });
+  }
+
   return <div className="extract-host">
     <div className="extract-toolbar">
       <strong>Local preview · fictional sample data</strong>
       <Link to={studioPath()}>Create Studio</Link>
       <button onClick={() => setDialog({ create: true, title: 'New local Work' })}>New Work</button>
+      <button onClick={exportData}>Export data</button>
+      <button onClick={() => importInput.current?.click()}>Import data</button>
+      <input ref={importInput} type="file" accept="application/json,.json" hidden onChange={chooseImport}/>
       {data.flows.map(flow => <Link key={flow.id} to={studioPath(flow)}>Edit {flow.name}</Link>)}
     </div>
-    <div className="extract-surface"><CompanyOSRuntime
+    <div className="extract-surface"><CompanyOSRuntime key={surface}
       flows={data.flows} businessName={data.company} workItems={data.work}
       companyTemplateKey="general-service-company" onStudio={context => window.location.assign(studioPath(context))}
       onSetupTemplate={() => {}} onTask={(_flow, _node, item) => setDialog(item)}
@@ -66,7 +105,7 @@ function Workspace() {
     /></div>
     {dialog && <dialog className="extract-dialog" ref={node => { if (node && !node.open) node.showModal(); }} onCancel={() => setDialog(null)}>
       <h2>{dialog.title || 'Local extract'}</h2>
-      {dialog.create ? <form onSubmit={createWork}>
+      {dialog.importing ? <ImportSummary {...dialog.importing} onExport={exportData} onConfirm={confirmImport}/> : dialog.create ? <form onSubmit={createWork}>
         <label>Flow<select name="flowId" required>{data.flows.filter(flow => flow.state === 'active').map(flow =>
           <option key={flow.id} value={flow.id}>{flow.name}</option>)}</select></label>
         <label>Client alias<input name="customer" required maxLength={200}/></label>
@@ -81,6 +120,25 @@ function Workspace() {
       </>}
       <button onClick={() => setDialog(null)}>Close</button>
     </dialog>}
+  </div>;
+}
+
+function countChange({ before, after, added, removed, replaced }) {
+  return `${before} now, ${after} in the file (${added} new, ${replaced} replaced, ${removed} removed)`;
+}
+
+function ImportSummary({ name, backup, summary, onExport, onConfirm }) {
+  const { company } = summary;
+  return <div className="extract-import">
+    <p><strong>{name}</strong>{backup.exportedAt ? ` · exported ${backup.exportedAt.slice(0, 10)}` : ''}</p>
+    <dl>
+      <dt>Company</dt><dd>{company.before === company.after ? `${company.after} (unchanged)` : `${company.before} → ${company.after}`}</dd>
+      <dt>Flows</dt><dd>{countChange(summary.flows)}</dd>
+      <dt>Work</dt><dd>{countChange(summary.work)}</dd>
+    </dl>
+    <p>Importing replaces all Company, Flow and Work data in this browser. It can't be undone here, so export your current data first if you might want it back.</p>
+    <button onClick={onExport}>Export current data</button>
+    <button onClick={onConfirm}>Replace local data</button>
   </div>;
 }
 

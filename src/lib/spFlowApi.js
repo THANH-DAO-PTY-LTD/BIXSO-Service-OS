@@ -12,7 +12,7 @@ export const AI_DESIGNER_COST = 0;
 export async function getFlowVisualStandard() { return {}; }
 export async function getFlow(id) { return read().flows.find(flow => flow.id === id); }
 
-function validate(flow) {
+export function validateFlow(flow) {
   if (!flow.name?.trim() || !flow.nodes?.length) throw new Error('Enter a flow name and add at least one step.');
   const ids = new Set(flow.nodes.map(node => node.id));
   if (ids.size !== flow.nodes.length || flow.nodes.some(node => !node.label?.trim())) {
@@ -24,7 +24,7 @@ function validate(flow) {
 }
 
 export async function createFlow(flow) {
-  validate(flow);
+  validateFlow(flow);
   return write(state => {
     const created = { ...flow, id: crypto.randomUUID(), state: 'draft', revision: 1 };
     state.flows.push(created);
@@ -33,7 +33,7 @@ export async function createFlow(flow) {
 }
 
 export async function saveFlow(id, flow) {
-  validate(flow);
+  validateFlow(flow);
   return write(state => {
     const position = state.flows.findIndex(item => item.id === id);
     if (position < 0) throw new Error('Flow is no longer available.');

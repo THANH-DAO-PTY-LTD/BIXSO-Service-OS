@@ -23,3 +23,6 @@ button:disabled { cursor: default; }
 .extract-host { height: 100dvh; display: flex; flex-direction: column; }
 .extract-surface { position: relative; flex: 1; min-height: 0; }
 .extract-dialog label { display: block; margin-bottom: .6rem; }
+.extract-import dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; margin: 0 0 .65rem; }
+.extract-import dd { margin: 0; }
+.extract-import button { margin-right: .5rem; }

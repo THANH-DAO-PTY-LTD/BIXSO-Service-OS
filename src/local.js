@@ -16,6 +16,11 @@ export function read() {
   return saved ? JSON.parse(saved) : structuredClone(sample);
 }
 
+// Replaces all local data at once. Callers check the data first (see backup.js).
+export function replace(data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
 export function write(change) {
   const state = read();
   const result = change(state);
