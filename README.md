@@ -30,7 +30,7 @@ Open the loopback URL printed in the terminal. On the sample Company, open **Pro
 
 ## Limits of this preview
 
-Use fictional records. The app stores them in the current browser profile and local URL. It has no import, export or backup feature in this preview and does not read earlier CLI JSON. The Flow Designer demo proposes a fixed example graph. It makes no model calls and performs no Work. Keep the development server on loopback.
+Use fictional records. The app stores them in the current browser profile and local URL. **Export data** downloads them as one JSON file, and **Import data** checks such a file, shows what will change and replaces the local data only after you confirm. The app does not read earlier CLI JSON. The Flow Designer demo proposes a fixed example graph. It makes no model calls and performs no Work. Keep the development server on loopback.
 
 ## Try it and help shape it
 

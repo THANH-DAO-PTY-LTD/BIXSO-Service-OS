@@ -7,10 +7,10 @@
 - Company, Flow and Work in a local web app with sample data
 - Create Studio to draw, save and activate Flows locally
 - New Work on an activated Flow, and handover notes
+- Export and import local data as JSON ([#10](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Service-OS/issues/10))
 
 ## Next: help wanted
 
-- Export and import local data as JSON ([#10](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Service-OS/issues/10))
 - Browser tests for creating and editing a Flow
 - A clearer first-run guide for a brand-new company
 
