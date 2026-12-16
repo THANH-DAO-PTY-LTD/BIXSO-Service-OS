@@ -1,10 +1,10 @@
 # Trademarks
 
-The source code in this repository is licensed under the [MIT license](LICENSE). That license covers the code. It does not grant any right to use the names **BIXSO**, **BIXSO OS**, the names of the BIXSO OS projects (such as "BIXSO Service OS"), or the BIXSO logo. These are trademarks of Thanh Dao Pty Ltd.
+The source code in this repository is licensed under the [MIT license](LICENSE). That license covers the code. It does not grant any right to use the names **BIXSO**, **BIXSO OS**, the names of the BIXSO OS projects (such as "BIXSO Company OS"), or the BIXSO logo. These are trademarks of Thanh Dao Pty Ltd.
 
 You may:
 
-- say accurately that your software is based on, uses or works with BIXSO Service OS, for example "based on BIXSO Service OS";
+- say accurately that your software is based on, uses or works with BIXSO Company OS, for example "based on BIXSO Company OS";
 - use the names when you write or talk about the projects.
 
 Please don't, without written permission:

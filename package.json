@@ -1,5 +1,5 @@
 {
-  "name": "bixso-service-os",
+  "name": "bixso-company-os",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,13 +17,13 @@
   "version": "0.2.0-beta.3",
   "license": "MIT",
   "author": "Thanh Dao Pty Ltd",
-  "homepage": "https://github.com/THANH-DAO-PTY-LTD/BIXSO-Service-OS#readme",
+  "homepage": "https://github.com/THANH-DAO-PTY-LTD/BIXSO-Company-OS#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/THANH-DAO-PTY-LTD/BIXSO-Service-OS.git"
+    "url": "git+https://github.com/THANH-DAO-PTY-LTD/BIXSO-Company-OS.git"
   },
   "bugs": {
-    "url": "https://github.com/THANH-DAO-PTY-LTD/BIXSO-Service-OS/issues"
+    "url": "https://github.com/THANH-DAO-PTY-LTD/BIXSO-Company-OS/issues"
   },
   "keywords": [
     "bixso",
