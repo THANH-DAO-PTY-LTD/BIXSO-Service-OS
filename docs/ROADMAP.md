@@ -1,6 +1,6 @@
-# BIXSO Service OS roadmap
+# BIXSO Company OS roadmap
 
-**Updated 28 November 2026.** Part of the [BIXSO OS roadmap](https://github.com/THANH-DAO-PTY-LTD/.github/blob/main/ROADMAP.md). This project is the open concept and lite code for the rules in [Serviceplace](https://serviceplace.com.au).
+**Updated 28 November 2026.** Part of the [BIXSO OS roadmap](https://github.com/THANH-DAO-PTY-LTD/.github/blob/main/ROADMAP.md). This project is the open concept and lite code for the rules in [Service Place](https://serviceplace.com.au).
 
 ## Now: in this repository
 
@@ -10,7 +10,7 @@
 
 ## Next: help wanted
 
-- Export and import local data as JSON ([#10](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Service-OS/issues/10))
+- Export and import local data as JSON ([#10](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Company-OS/issues/10))
 - Browser tests for creating and editing a Flow
 - A clearer first-run guide for a brand-new company
 
@@ -25,6 +25,6 @@ Answer in an issue using **Share an idea**, or on [r/BIXSO](https://www.reddit.c
 
 ## Not planned in this repository
 
-- Accounts, payments, hosting and AI execution stay in Serviceplace.
+- Accounts, payments, hosting and AI execution stay in Service Place.
 
 This is a direction, not a promise of dates. How decisions are made: [GOVERNANCE](https://github.com/THANH-DAO-PTY-LTD/.github/blob/main/GOVERNANCE.md).

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Renamed back to BIXSO Company OS (was BIXSO Service OS). The repository moves to BIXSO-Company-OS; old links redirect. The npm package name is now `bixso-company-os`. Saved data formats are unchanged.
+- Write "Service Place" (two words), the product's name.
+- README: who it's for now includes business analysts.
 - CI runs on Node.js 22 and 24 (the supported range in `engines`).
 - Component, prop and style names use "assistant" instead of an internal persona name, finishing the rename from 0.2.0-beta.2. Nothing visible or saved changes.
 - The README image shows the current app.

@@ -1,25 +1,26 @@
-# BIXSO Service OS
+# BIXSO Company OS
 
-![BIXSO Service OS: the Service OS app running locally with a fictional sample company](docs/media/bixso-service-os.png)
+![BIXSO Company OS: the Company OS app running locally with a fictional sample company](docs/media/bixso-service-os.png)
 
 A local web app for a one-person business. **Company** shows how your business works. **Flow** is a reusable process you can edit in Create Studio. **Work** is a concrete job linked to a Flow step.
 
 ## Who it's for
 
 - **Builders:** developers and agencies building workspace tools for solo service businesses (photographers, designers, trades) can start from the Company → Flow → Work model, the Flow editor and the local storage layer.
+- **Business analysts:** map a real client process as a Flow and see whether Company → Flow → Work holds up. Propose a Flow for an industry you know; accepted Flows are credited and considered as Service Place templates.
 - **Service business owners:** try the sample company in your browser and tell us which step of your real work it doesn't fit.
 
 <!-- bixso-os-origin:start -->
 ## Where this comes from
 
-These rules come from **[Serviceplace](https://serviceplace.com.au)**, a local services marketplace that BIXSO builds and runs. This repository is the open concept and a lite reference implementation of its rules: plain functions, local files and no accounts. The product adds what a real service needs, such as accounts, hosting and support, and it is still being built.
+These rules come from **[Service Place](https://serviceplace.com.au)**, a local services marketplace that BIXSO builds and runs. This repository is the open concept and a lite reference implementation of its rules: plain functions, local files and no accounts. The product adds what a real service needs, such as accounts, hosting and support, and it is still being built.
 
-Ideas and changes made here are reviewed for Serviceplace as well. See this project's [roadmap](docs/ROADMAP.md) and [how BIXSO OS is run](https://github.com/THANH-DAO-PTY-LTD/.github/blob/main/GOVERNANCE.md).
+Ideas and changes made here are reviewed for Service Place as well. See this project's [roadmap](docs/ROADMAP.md) and [how BIXSO OS is run](https://github.com/THANH-DAO-PTY-LTD/.github/blob/main/GOVERNANCE.md).
 <!-- bixso-os-origin:end -->
 
 ## Try the preview
 
-Use Node.js 24 and npm. Clone the repository or download and unpack the [prerelease source](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Service-OS/releases). In the source directory, run:
+Use Node.js 24 and npm. Clone the repository or download and unpack the [prerelease source](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Company-OS/releases). In the source directory, run:
 
 ```sh
 npm ci
@@ -34,7 +35,7 @@ Use fictional records. The app stores them in the current browser profile and lo
 
 ## Try it and help shape it
 
-[Share feedback](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Service-OS/issues) about setup or a step that didn't fit your workflow. A fictional example helps others reproduce it. A challenge we'd like to build with contributors is an opt-in assistant that performs one clearly defined Work item and returns a result the owner can inspect. Propose a task, its expected output and how the owner can tell it succeeded.
+[Share feedback](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Company-OS/issues) about setup or a step that didn't fit your workflow. A fictional example helps others reproduce it. A challenge we'd like to build with contributors is an opt-in assistant that performs one clearly defined Work item and returns a result the owner can inspect. Propose a task, its expected output and how the owner can tell it succeeded.
 
 Run `npm test` and `npm run build` before opening a pull request. See [CONTRIBUTING](CONTRIBUTING.md) and the [private security reporting channel](SECURITY.md).
 
@@ -45,7 +46,7 @@ Small, local-first, MIT-licensed tools for running real work, each built from th
 
 | Project | What it does |
 | --- | --- |
-| [BIXSO Service OS](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Service-OS) (this project) | Run a one-person service business: Company, Flow and Work in a local web app. |
+| [BIXSO Company OS](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Company-OS) (this project) | Run a one-person service business: Company, Flow and Work in a local web app. |
 | [BIXSO Sourcing OS](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Sourcing-OS) | B2B sourcing workflows from RFQ to delivered order, with a receipt for every step. |
 | [BIXSO Consulting OS](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Consulting-OS) | An evidence-first record of a consulting engagement. |
 | [BIXSO Construction OS](https://github.com/THANH-DAO-PTY-LTD/BIXSO-Construction-OS) | An outdoor or landscape job from site survey to handover. |
@@ -59,7 +60,7 @@ Release news, questions and ideas: [r/BIXSO](https://www.reddit.com/r/BIXSO/).
 
 ## Work with BIXSO
 
-Want this set up for your business, or shaped around how your team actually works? BIXSO provides business workflow advisory and implementation. See [bixso.ai](https://bixso.ai/?utm_source=github&utm_medium=readme&utm_campaign=bixso-os&utm_content=service-os).
+Want this set up for your business, or shaped around how your team actually works? BIXSO provides business workflow advisory and implementation. See [bixso.ai](https://bixso.ai/?utm_source=github&utm_medium=readme&utm_campaign=bixso-os&utm_content=company-os).
 <!-- bixso-os-family:end -->
 
 ## License
